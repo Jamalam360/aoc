@@ -1,3 +1,3 @@
-# Advent of Code 2024
+# Advent of Code 2026
 
-My Advent of Code 2024 solutions, written in Python.
+My Advent of Code 2026 solutions, written in Rust.

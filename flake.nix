@@ -19,8 +19,13 @@
         with pkgs; {
           devShells.default = mkShell {
             buildInputs = [
-              (python3.withPackages (pyPkgs: [pyPkgs.pytest pyPkgs.mypy]))
+              cargo
+              rustc
+              rustfmt
+              rustPackages.clippy
             ];
+
+            RUST_SRC_PATH = rustPlatform.rustLibSrc;
           };
         }
     );
