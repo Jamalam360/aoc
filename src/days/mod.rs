@@ -1,7 +1,9 @@
 mod day1;
+mod day2;
 
 pub fn all() -> Vec<(fn(String) -> anyhow::Result<i32>, fn(String) -> anyhow::Result<i32>)> {
     vec![
-		(day1::part1::solution, day1::part2::solution)
+		(day1::part1::solution, day1::part2::solution),
+		(day2::part1::solution, day2::part2::solution)
 	]
 }
