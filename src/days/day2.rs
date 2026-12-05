@@ -47,11 +47,11 @@ pub mod part2 {
         let colours = parse(&input)?;
         let mut remaining = [0usize; 6];
         for &c in &colours {
-			remaining[c] += 1;
+            remaining[c] += 1;
         }
 
-		let mut current = 0;
-		let mut total = 0;
+        let mut current = 0;
+        let mut total = 0;
         for _ in 0..colours.len() {
             let next = (0..6)
                 .map(|k| (current + 6 - k) % 6)

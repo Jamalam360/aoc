@@ -9,25 +9,25 @@ where
     let result = func(input);
     println!("Took {:?}", instant.elapsed());
     println!("{}", result?);
-	Ok(())
+    Ok(())
 }
 
 pub fn bench_solution<F>(day: usize, func: F) -> anyhow::Result<()>
 where
-    F: Fn(String) -> anyhow::Result<i32>
+    F: Fn(String) -> anyhow::Result<i32>,
 {
     let mut sum = Duration::new(0, 0);
-	let input = get_input(day)?;
+    let input = get_input(day)?;
 
-	for _ in 0..1_000 {
-		let instant = std::time::Instant::now();
-		let result = func(input.clone());
-		sum += instant.elapsed();
-		result?;
-	}
+    for _ in 0..1_000 {
+        let instant = std::time::Instant::now();
+        let result = func(input.clone());
+        sum += instant.elapsed();
+        result?;
+    }
 
     println!("Took {:?} on average", sum / 1_000);
-	Ok(())
+    Ok(())
 }
 
 #[cfg(test)]
@@ -41,6 +41,6 @@ where
 }
 
 fn get_input(day: usize) -> anyhow::Result<String> {
-	let input = std::fs::read_to_string(format!("inputs/{}.txt", day))?;
-	Ok(input)
+    let input = std::fs::read_to_string(format!("inputs/{}.txt", day))?;
+    Ok(input)
 }
