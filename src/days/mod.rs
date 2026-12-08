@@ -1,3 +1,5 @@
+use crate::harnesses::{self, Command};
+
 mod day1;
 mod day2;
 mod day3;
@@ -6,17 +8,25 @@ mod day5;
 mod day6;
 mod day7;
 
-pub fn all() -> Vec<(
-    fn(String) -> anyhow::Result<i32>,
-    fn(String) -> anyhow::Result<i32>,
-)> {
+pub type Entry = fn(usize, &Command) -> anyhow::Result<()>;
+
+macro_rules! day {
+    ($d:ident) => {
+        (
+            |day, command| harnesses::dispatch(day, command, $d::part1::solution),
+            |day, command| harnesses::dispatch(day, command, $d::part2::solution),
+        )
+    };
+}
+
+pub fn all() -> Vec<(Entry, Entry)> {
     vec![
-        (day1::part1::solution, day1::part2::solution),
-        (day2::part1::solution, day2::part2::solution),
-        (day3::part1::solution, day3::part2::solution),
-        (day4::part1::solution, day4::part2::solution),
-        (day5::part1::solution, day5::part2::solution),
-        (day6::part1::solution, day6::part2::solution),
-        (day7::part1::solution, day7::part2::solution),
+        day!(day1),
+        day!(day2),
+        day!(day3),
+        day!(day4),
+        day!(day5),
+        day!(day6),
+        day!(day7),
     ]
 }

@@ -68,6 +68,7 @@ fn parse(input: &str) -> anyhow::Result<HashMap<String, Vec<Position>>> {
 }
 
 pub mod part1 {
+    use anyhow::Context;
     use std::collections::HashMap;
 
     use super::{Position, parse};
@@ -117,16 +118,15 @@ pub mod part1 {
         None
     }
 
-    pub fn solution(input: String) -> anyhow::Result<i32> {
+    pub fn solution(input: String) -> anyhow::Result<(i32, i32)> {
         let mut locations = parse(&input)?;
-        println!("{:?}", position_of("SHOVEL", &mut locations));
-        Ok(0)
+        Ok(position_of("SHOVEL", &mut locations).context("finding SHOVEL")?)
     }
 
     #[cfg(test)]
     #[test]
     fn test() {
-        crate::harnesses::test_solution(7, solution, 1492);
+        crate::harnesses::test_solution(7, solution, (18890, 14567));
     }
 }
 
@@ -135,7 +135,7 @@ pub mod part2 {
 
     use super::{Position, parse};
 
-    pub fn solution(input: String) -> anyhow::Result<i32> {
+    pub fn solution(input: String) -> anyhow::Result<(i32, i32)> {
         let locations = parse(&input)?;
 
         let mut ids: HashMap<&str, usize> = HashMap::new();
@@ -200,13 +200,12 @@ pub mod part2 {
         let x = ids["X"];
         let row = rows.iter().find(|row| row[x].abs() > 1e-9).unwrap();
         let (px, py) = (row[n] / row[x], row[n + 1] / row[x]);
-        println!("{},{}", px.round(), py.round());
-        Ok(px.round() as i32)
+        Ok((px.round() as i32, py.round() as i32))
     }
 
     #[cfg(test)]
     #[test]
     fn test() {
-        crate::harnesses::test_solution(7, solution, 1492);
+        crate::harnesses::test_solution(7, solution, (10034, 12343));
     }
 }

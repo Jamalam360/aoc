@@ -46,9 +46,11 @@ fn bfs(adj: &[Vec<usize>], starts: &[usize]) -> Vec<Option<usize>> {
 }
 
 pub mod part1 {
+    use anyhow::Context;
+
     use super::{bfs, parse};
 
-    pub fn solution(input: String) -> anyhow::Result<i32> {
+    pub fn solution(input: String) -> anyhow::Result<usize> {
         let adj = parse(&input)?;
         let mut boundary = Vec::new();
         for (a, bs) in adj.iter().enumerate() {
@@ -62,8 +64,7 @@ pub mod part1 {
             .enumerate()
             .filter_map(|(i, xo)| xo.map(|x| (i, x)))
             .max_by_key(|&(_, d)| d)
-            .unwrap()
-            .0 as i32)
+            .context("finding farthest")?.0)
     }
 
     #[cfg(test)]
@@ -88,7 +89,7 @@ pub mod part2 {
         (sx * x, sy * y)
     }
 
-    pub fn solution(input: String) -> anyhow::Result<i32> {
+    pub fn solution(input: String) -> anyhow::Result<(i64, i64)> {
         let adj = parse(&input)?;
         let a = adj
             .iter()
@@ -116,13 +117,18 @@ pub mod part2 {
 
                     if targets.iter().all(|&(v, t)| place(v) == t) {
                         let (x, y) = place(2026);
-                        println!("{x},{y}");
-                        return Ok(0);
+                        return Ok((x, y));
                     }
                 }
             }
         }
 
         anyhow::bail!("no orientation matched")
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn test() {
+        crate::harnesses::test_solution(6, solution, (46, 48));
     }
 }

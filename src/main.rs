@@ -18,17 +18,14 @@ fn main() -> anyhow::Result<()> {
         return Err(anyhow::anyhow!("Day {} is not implemented", day));
     };
 
-    match command.as_str() {
-        "run" => {
-            harnesses::run_solution(day, part_1)?;
-            harnesses::run_solution(day, part_2)?;
-        }
-        "bench" => {
-            harnesses::bench_solution(day, part_1)?;
-            harnesses::bench_solution(day, part_2)?;
-        }
+    let command = match command.as_str() {
+        "run" => harnesses::Command::Run,
+        "bench" => harnesses::Command::Bench,
         _ => return Err(anyhow::anyhow!("Unknown command: {}", command)),
-    }
+    };
+
+    part_1(day, &command)?;
+    part_2(day, &command)?;
 
     Ok(())
 }
